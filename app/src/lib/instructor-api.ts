@@ -25,6 +25,13 @@ export type Student = {
 	class: { id: number; name: string } | null;
 	createdAt: string;
 };
+export type ClassSummary = { id: number; name: string; studentCount: number; createdAt: string };
+export type ClassDetails = {
+	id: number;
+	name: string;
+	createdAt: string;
+	students: Array<{ id: number; firstName: string; level: { code: string; label: string } }>;
+};
 
 export async function getLevels(): Promise<Level[]> {
 	const res = await authedFetch('/levels');
@@ -45,4 +52,18 @@ export async function getStudent(id: number): Promise<Student | null> {
 	if (!res.ok) return null;
 	const { student } = await res.json();
 	return student;
+}
+
+export async function getClasses(): Promise<ClassSummary[]> {
+	const res = await authedFetch('/classes');
+	if (!res.ok) return [];
+	const { classes } = await res.json();
+	return classes;
+}
+
+export async function getClass(id: number): Promise<ClassDetails | null> {
+	const res = await authedFetch(`/classes/${id}`);
+	if (!res.ok) return null;
+	const { class: classDetails } = await res.json();
+	return classDetails;
 }
