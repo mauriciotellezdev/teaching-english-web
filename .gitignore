@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Next.js
+app/.next/
+app/out/
+app/.turbo/
+
+# Cloudflare Workers
+api/dist/
+api/.wrangler/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
