@@ -66,6 +66,8 @@ export type SessionDetails = {
 	currentReaderId: number | null;
 	startedAt?: string | null;
 	endedAt?: string | null;
+	completedAt?: string | null;
+	isCompleted?: boolean;
 	levelWarning?: boolean;
 	participants: Array<{
 		studentId: number;
@@ -74,6 +76,15 @@ export type SessionDetails = {
 		attendance: 'present' | 'absent';
 		isConnected: boolean;
 	}>;
+};
+export type StudentLessonSummary = { id: number; title: string; levelLabel: string; completedAt: string };
+export type StudentLesson = StudentLessonSummary & {
+	readingPassage: string;
+	vocabulary: unknown[];
+	pronunciation: unknown[];
+	etymology: unknown[];
+	grammar: unknown[];
+	comprehension: unknown[];
 };
 
 export async function getLevels(): Promise<Level[]> {
@@ -136,4 +147,18 @@ export async function getStudentSession(token: string): Promise<{ session?: Sess
 	const res = await authedFetch(`/student/sessions/${encodeURIComponent(token)}`);
 	const body = await res.json().catch(() => ({})) as { session?: SessionDetails; error?: string };
 	return body;
+}
+
+export async function getStudentLessons(): Promise<StudentLessonSummary[]> {
+	const res = await authedFetch('/student/lessons');
+	if (!res.ok) return [];
+	const { lessons } = await res.json();
+	return lessons;
+}
+
+export async function getStudentLesson(id: number): Promise<StudentLesson | null> {
+	const res = await authedFetch(`/student/lessons/${id}`);
+	if (!res.ok) return null;
+	const { lesson } = await res.json();
+	return lesson;
 }

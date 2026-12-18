@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
-import { endSession, setCurrentReader, setSessionLesson, startSession } from '@/actions/sessions';
+import { completeSessionLesson, endSession, setCurrentReader, setSessionLesson, startSession } from '@/actions/sessions';
 import { CopyLink } from './copy-link';
 import { getInstructorSession, getLessons } from '@/lib/instructor-api';
 import { getCurrentUser } from '@/lib/user';
@@ -12,7 +12,7 @@ export default async function InstructorSessionPage({
 	searchParams,
 }: {
 	params: Promise<{ token: string }>;
-	searchParams: Promise<{ error?: string; levelWarning?: string }>;
+	searchParams: Promise<{ error?: string; levelWarning?: string; completed?: string }>;
 }) {
 	const [{ token }, { error, levelWarning }, user] = await Promise.all([params, searchParams, getCurrentUser()]);
 	if (!user || user.type !== 'instructor') redirect('/login/instructor');
@@ -39,6 +39,7 @@ export default async function InstructorSessionPage({
 
 				{levelWarning && <p className="mb-5 border border-black dark:border-white px-3 py-2 text-sm text-black dark:text-white">The present students are more than one level apart. You can continue with this session.</p>}
 				{error && <p role="alert" className="mb-5 border border-black dark:border-white px-3 py-2 text-sm text-black dark:text-white">{error}</p>}
+				{session.isCompleted && <p className="mb-5 border border-black dark:border-white px-3 py-2 text-sm text-black dark:text-white">Lesson completed. Present students can now review it in My Lessons.</p>}
 
 				{session.status !== 'ended' && (
 					<section className="mb-10">
@@ -106,10 +107,18 @@ export default async function InstructorSessionPage({
 					</form>
 				)}
 				{session.status === 'active' && (
-					<form action={endSession}>
-						<input type="hidden" name="token" value={session.token} />
-						<button className="w-full border border-black dark:border-white text-black dark:text-white py-3 text-base font-medium">End session</button>
-					</form>
+					<div className="space-y-3">
+						{!session.isCompleted && (
+							<form action={completeSessionLesson}>
+								<input type="hidden" name="token" value={session.token} />
+								<button className="w-full bg-black dark:bg-white text-white dark:text-black py-3 text-base font-medium">Mark lesson completed</button>
+							</form>
+						)}
+						<form action={endSession}>
+							<input type="hidden" name="token" value={session.token} />
+							<button className="w-full border border-black dark:border-white text-black dark:text-white py-3 text-base font-medium">End session</button>
+						</form>
+					</div>
 				)}
 				{session.status === 'ended' && <p className="text-sm text-black dark:text-white opacity-50">This session has ended.</p>}
 			</div>

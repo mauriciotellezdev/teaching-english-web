@@ -42,6 +42,11 @@ export default async function StudentSessionPage({
 						<button className="text-sm text-black dark:text-white underline underline-offset-2">Sign out</button>
 					</form>
 				</header>
+				<p className="text-sm text-black dark:text-white opacity-60 mb-6">
+					{user.id === session.currentReaderId
+						? 'Lee el pasaje en voz alta cuando te toque.'
+						: 'Sigue la lectura y escucha a tu compañero.'}
+				</p>
 
 				{session.lesson?.readingPassage && (
 					<article className="max-w-prose text-black dark:text-white">

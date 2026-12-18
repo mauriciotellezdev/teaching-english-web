@@ -1,12 +1,15 @@
 import { getCurrentUser } from '@/lib/user';
 import { redirect } from 'next/navigation';
 import { logout } from '@/actions/auth';
+import { getStudentLessons } from '@/lib/instructor-api';
+import Link from 'next/link';
 
 export const instant = false;
 
 export default async function StudentDashboard() {
 	const user = await getCurrentUser();
 	if (!user || user.type !== 'student') redirect('/login/student');
+	const lessons = await getStudentLessons();
 
 	return (
 		<main className="min-h-screen bg-white dark:bg-black px-6 py-10">
@@ -24,9 +27,21 @@ export default async function StudentDashboard() {
 						</button>
 					</form>
 				</div>
-				<p className="text-black dark:text-white opacity-60">
-					Welcome, {user.firstName}. Your lesson history will appear here.
-				</p>
+				<p className="text-black dark:text-white opacity-60 mb-8">Welcome, {user.firstName}.</p>
+				{lessons.length === 0 ? (
+					<p className="text-sm text-black dark:text-white opacity-50">Completed lessons will appear here.</p>
+				) : (
+					<ul className="divide-y divide-black/10 dark:divide-white/10">
+						{lessons.map((lesson) => (
+							<li key={lesson.id}>
+								<Link href={`/student/lessons/${lesson.id}`} className="block py-4 text-black dark:text-white hover:opacity-70">
+									<span className="block font-medium">{lesson.title}</span>
+									<span className="block text-sm opacity-50 mt-1">{lesson.levelLabel} · Completed {lesson.completedAt.slice(0, 10)}</span>
+								</Link>
+							</li>
+						))}
+					</ul>
+				)}
 			</div>
 		</main>
 	);

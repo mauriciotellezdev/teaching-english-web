@@ -72,3 +72,15 @@ export async function setSessionLesson(formData: FormData): Promise<void> {
 	if (!lessonId) redirect(`/instructor/sessions/${formData.get('token')}?error=Choose%20a%20lesson`);
 	return updateSession(formData, { lessonId });
 }
+
+export async function completeSessionLesson(formData: FormData): Promise<void> {
+	const token = formData.get('token')?.toString() ?? '';
+	const path = `/instructor/sessions/${token}`;
+	const res = await sessionApi(`/sessions/${encodeURIComponent(token)}/complete`, 'POST');
+	if (!res.ok) {
+		const body = await res.json().catch(() => ({})) as { error?: string };
+		sessionError(path, body, 'Could not record lesson completion');
+	}
+	revalidatePath(path);
+	redirect(`${path}?completed=1`);
+}
