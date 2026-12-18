@@ -4,6 +4,7 @@ import { completeSessionLesson, endSession, setCurrentReader, setSessionLesson, 
 import { CopyLink } from './copy-link';
 import { getInstructorSession, getLessons } from '@/lib/instructor-api';
 import { getCurrentUser } from '@/lib/user';
+import { SessionRefresh } from '@/app/session-refresh';
 
 export const instant = false;
 
@@ -27,6 +28,7 @@ export default async function InstructorSessionPage({
 
 	return (
 		<main className="min-h-screen bg-white dark:bg-black px-6 py-10">
+			{session.status === 'active' && <SessionRefresh />}
 			<div className="max-w-2xl mx-auto">
 				<Link href={`/instructor/classes/${session.class.id}`} className="text-sm text-black dark:text-white opacity-50 hover:opacity-100 mb-1 block">← {session.class.name}</Link>
 				<div className="flex items-start justify-between gap-4 mb-8">
@@ -52,6 +54,15 @@ export default async function InstructorSessionPage({
 							</select>
 							<button className="border border-black dark:border-white text-black dark:text-white px-4 py-2 text-sm font-medium">Change</button>
 						</form>
+					</section>
+				)}
+
+				{session.lesson?.readingPassage && (
+					<section className="mb-10 border border-black/10 dark:border-white/20 p-5">
+						<h2 className="text-xs font-medium text-black dark:text-white opacity-40 uppercase tracking-widest mb-4">Lesson preview</h2>
+						{session.lesson.readingPassage.split(/\n\s*\n/).map((paragraph, index) => (
+							<p key={index} className="max-w-prose text-base leading-7 text-black dark:text-white mb-4">{paragraph}</p>
+						))}
 					</section>
 				)}
 

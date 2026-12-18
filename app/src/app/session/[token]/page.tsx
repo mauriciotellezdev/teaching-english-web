@@ -2,6 +2,7 @@ import { getStudentSession } from '@/lib/instructor-api';
 import { getCurrentUser } from '@/lib/user';
 import { logout } from '@/actions/auth';
 import { redirect } from 'next/navigation';
+import { SessionRefresh } from '@/app/session-refresh';
 
 export const instant = false;
 
@@ -31,6 +32,7 @@ export default async function StudentSessionPage({
 
 	return (
 		<main className="min-h-screen bg-white dark:bg-black px-6 py-8">
+			<SessionRefresh />
 			<div className="max-w-2xl mx-auto">
 				<header className="flex items-start justify-between gap-4 mb-8">
 					<div>
