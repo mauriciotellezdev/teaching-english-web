@@ -31,6 +31,12 @@ export default async function InstructorDashboard() {
 				</p>
 				<div className="mt-8 space-y-2">
 					<Link
+						href="/instructor/lessons"
+						className="block border border-black dark:border-white text-black dark:text-white px-4 py-3 text-sm font-medium hover:opacity-70"
+					>
+						Lessons →
+					</Link>
+					<Link
 						href="/instructor/classes"
 						className="block border border-black dark:border-white text-black dark:text-white px-4 py-3 text-sm font-medium hover:opacity-70"
 					>

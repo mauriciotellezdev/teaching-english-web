@@ -32,6 +32,23 @@ export type ClassDetails = {
 	createdAt: string;
 	students: Array<{ id: number; firstName: string; level: { code: string; label: string } }>;
 };
+export type Lesson = {
+	id: number;
+	title: string;
+	level: { id: number; code: string; label: string };
+	sortOrder: number | null;
+	readingPassage: string;
+	vocabulary: unknown[];
+	pronunciation: unknown[];
+	etymology: unknown[];
+	grammar: unknown[];
+	comprehension: unknown[];
+	prerequisites: unknown[];
+	metadata: unknown;
+	isPublished: boolean;
+	createdAt: string;
+	updatedAt: string;
+};
 
 export async function getLevels(): Promise<Level[]> {
 	const res = await authedFetch('/levels');
@@ -66,4 +83,18 @@ export async function getClass(id: number): Promise<ClassDetails | null> {
 	if (!res.ok) return null;
 	const { class: classDetails } = await res.json();
 	return classDetails;
+}
+
+export async function getLessons(): Promise<Lesson[]> {
+	const res = await authedFetch('/lessons');
+	if (!res.ok) return [];
+	const { lessons } = await res.json();
+	return lessons;
+}
+
+export async function getLesson(id: number): Promise<Lesson | null> {
+	const res = await authedFetch(`/lessons/${id}`);
+	if (!res.ok) return null;
+	const { lesson } = await res.json();
+	return lesson;
 }
