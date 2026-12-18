@@ -3,6 +3,7 @@ import { notFound, redirect } from 'next/navigation';
 import { setLessonPublished, updateLesson } from '@/actions/lessons';
 import { getLesson, getLevels } from '@/lib/instructor-api';
 import { getCurrentUser } from '@/lib/user';
+import { LessonEntries } from '@/components/lesson-entries';
 
 export const instant = false;
 
@@ -61,7 +62,7 @@ export default async function LessonDetailPage({
 							return (
 								<section key={key} className="mt-6">
 									<h4 className="font-semibold text-black dark:text-white mb-2">{label.replace(' JSON', '')}</h4>
-									<pre className="whitespace-pre-wrap text-sm text-black dark:text-white opacity-70">{JSON.stringify(value, null, 2)}</pre>
+									<LessonEntries entries={value} />
 								</section>
 							);
 						})}

@@ -3,6 +3,7 @@ import { notFound, redirect } from 'next/navigation';
 import { logout } from '@/actions/auth';
 import { getStudentLesson } from '@/lib/instructor-api';
 import { getCurrentUser } from '@/lib/user';
+import { LessonEntries } from '@/components/lesson-entries';
 
 export const instant = false;
 
@@ -54,11 +55,7 @@ export default async function CompletedLessonPage({
 						return (
 							<section key={key}>
 								<h2 className="text-base font-semibold mb-3">{heading}</h2>
-								<ul className="space-y-3">
-									{entries.map((entry, index) => (
-										<li key={index} className="text-base leading-7">{typeof entry === 'string' ? entry : JSON.stringify(entry)}</li>
-									))}
-								</ul>
+							<LessonEntries entries={entries} />
 							</section>
 						);
 					})}

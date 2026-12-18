@@ -3,6 +3,7 @@ import { getCurrentUser } from '@/lib/user';
 import { logout } from '@/actions/auth';
 import { redirect } from 'next/navigation';
 import { SessionRefresh } from '@/app/session-refresh';
+import { LessonEntries } from '@/components/lesson-entries';
 
 export const instant = false;
 
@@ -68,13 +69,7 @@ export default async function StudentSessionPage({
 						] as const).map(([heading, entries]) => entries.length > 0 && (
 							<section key={heading}>
 								<h2 className="text-base font-semibold mb-3">{heading}</h2>
-								<ul className="space-y-3">
-									{entries.map((entry, index) => (
-										<li key={index} className="text-base leading-7">
-											{typeof entry === 'string' ? entry : JSON.stringify(entry)}
-										</li>
-									))}
-								</ul>
+								<LessonEntries entries={entries} />
 							</section>
 						))}
 					</div>
