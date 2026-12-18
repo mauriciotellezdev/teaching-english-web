@@ -34,7 +34,10 @@ export async function studentLogin(
 ): Promise<{ error?: string }> {
 	const firstName = formData.get('firstName')?.toString().trim() ?? '';
 	const accessCode = formData.get('accessCode')?.toString().trim() ?? '';
-	const redirectTo = formData.get('redirectTo')?.toString() ?? '/student';
+	const requestedDestination = formData.get('redirectTo')?.toString() ?? '/student';
+	const redirectTo = requestedDestination.startsWith('/session/') && !requestedDestination.startsWith('//')
+		? requestedDestination
+		: '/student';
 
 	if (!firstName || !accessCode) return { error: 'Name and access code are required.' };
 

@@ -32,6 +32,11 @@ export default async function ClassDetailPage({
 					← Classes
 				</Link>
 				<h1 className="text-2xl font-semibold text-black dark:text-white tracking-tight mb-8">{classDetails.name}</h1>
+				<div className="mb-8">
+					<Link href={`/instructor/sessions/new?classId=${classDetails.id}`} className="inline-block bg-black dark:bg-white text-white dark:text-black px-4 py-2 text-sm font-medium">
+						Prepare session
+					</Link>
+				</div>
 
 				{error && <p role="alert" className="mb-5 border border-black dark:border-white px-3 py-2 text-sm text-black dark:text-white">{error}</p>}
 
