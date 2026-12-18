@@ -2,18 +2,16 @@
 
 import { useActionState } from 'react';
 import { createStudent } from '@/actions/students';
-import { useEffect, useState } from 'react';
 import Link from 'next/link';
 
-type Level = { id: number; code: string; label: string };
+const LEVELS = [
+	{ id: 1, label: '1 - Beginner' },
+	{ id: 2, label: '2 - Intermediate' },
+	{ id: 3, label: '3 - Advanced' },
+];
 
 export default function NewStudentPage() {
 	const [state, action, pending] = useActionState(createStudent, null);
-	const [levels, setLevels] = useState<Level[]>([]);
-
-	useEffect(() => {
-		fetch('/api/levels').then((r) => r.json()).then((d) => setLevels(d.levels ?? []));
-	}, []);
 
 	// After successful creation, show the access code
 	if (state?.accessCode) {
@@ -114,7 +112,7 @@ export default function NewStudentPage() {
 							className="w-full border border-black dark:border-white bg-white dark:bg-black text-black dark:text-white px-3 py-2 text-base focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white"
 						>
 							<option value="">Select a level…</option>
-							{levels.map((l) => (
+							{LEVELS.map((l) => (
 								<option key={l.id} value={l.id}>
 									{l.label}
 								</option>
@@ -130,7 +128,7 @@ export default function NewStudentPage() {
 
 					<button
 						type="submit"
-						disabled={pending || levels.length === 0}
+						disabled={pending}
 						className="w-full bg-black dark:bg-white text-white dark:text-black py-2 text-base font-medium disabled:opacity-50"
 					>
 						{pending ? 'Creating…' : 'Create student'}

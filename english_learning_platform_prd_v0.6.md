@@ -411,11 +411,17 @@ The instructor controls all level advancement. The application must never automa
 
 The curriculum progresses from individual words to sentences, predictable beginner reading, practical passages, and increasingly natural English.
 
-The exact number of levels and the complete curriculum for later levels remain open for further definition.
+For the initial implementation, student placement uses three broad levels:
 
-## 5.2 Level 1 — Foundations
+- Level 1 — Beginner.
+- Level 2 — Intermediate.
+- Level 3 — Advanced.
 
-Level 1 is intended for students with little or no English proficiency.
+These labels are used when creating a student. The detailed curriculum boundaries within each level remain open for further definition.
+
+## 5.2 Level 1 — Beginner
+
+This level is intended for students with little or no English proficiency.
 
 It must not assume that students can already read short English stories.
 
@@ -470,9 +476,9 @@ The pedagogical inspiration is the accessibility and repetition found in beginne
 
 This is an instructional approach, not permission to reproduce copyrighted text.
 
-## 5.3 Level 2 — Beginning Reading
+## 5.3 Level 2 — Intermediate
 
-Level 2 introduces short situational reading passages.
+This level introduces short situational reading passages.
 
 Passages should describe familiar, everyday situations.
 
@@ -499,9 +505,9 @@ Lessons introduce:
 - Simple subject and verb relationships.
 - Reading comprehension questions.
 
-## 5.4 Later Levels
+## 5.4 Level 3 — Advanced
 
-Subsequent levels progressively introduce:
+This level progressively introduces:
 
 - More vocabulary.
 - Longer passages.
@@ -515,7 +521,7 @@ Subsequent levels progressively introduce:
 - More complex grammar.
 - More natural conversational English.
 
-The exact level definitions and progression will be refined as the curriculum is developed.
+The exact level boundaries and progression will be refined as the curriculum is developed.
 
 ## 5.5 Vocabulary Accumulation
 
