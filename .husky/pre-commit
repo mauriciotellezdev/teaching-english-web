@@ -1,0 +1,7 @@
+echo "▶ type-checking app/..."
+cd app && npx tsc --noEmit
+cd ..
+
+echo "▶ linting app/..."
+cd app && npx eslint src --max-warnings=0
+cd ..

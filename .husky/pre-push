@@ -1,0 +1,2 @@
+echo "▶ building app/ (must pass before push)..."
+cd app && ./node_modules/.bin/next build
