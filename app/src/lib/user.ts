@@ -6,7 +6,7 @@ import { getAuthToken } from './session';
 
 const API_BASE = process.env.API_BASE_URL!;
 
-export type InstructorUser = { type: 'instructor'; id: number; email: string; name: string };
+export type InstructorUser = { type: 'instructor'; id: number; name: string };
 export type StudentUser = { type: 'student'; id: number; firstName: string; levelCode: string };
 export type CurrentUser = InstructorUser | StudentUser;
 

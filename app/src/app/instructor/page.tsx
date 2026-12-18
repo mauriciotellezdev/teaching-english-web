@@ -2,6 +2,8 @@ import { getCurrentUser } from '@/lib/user';
 import { redirect } from 'next/navigation';
 import { logout } from '@/actions/auth';
 
+import Link from 'next/link';
+
 export const instant = false;
 
 export default async function InstructorDashboard() {
@@ -27,6 +29,14 @@ export default async function InstructorDashboard() {
 				<p className="text-black dark:text-white opacity-60">
 					Welcome, {user.name}. Instructor dashboard coming in Phase 3.
 				</p>
+				<div className="mt-8 space-y-2">
+					<Link
+						href="/instructor/students"
+						className="block border border-black dark:border-white text-black dark:text-white px-4 py-3 text-sm font-medium hover:opacity-70"
+					>
+						Students →
+					</Link>
+				</div>
 			</div>
 		</main>
 	);

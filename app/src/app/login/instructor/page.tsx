@@ -16,16 +16,16 @@ export default function InstructorLoginPage() {
 				<form action={action} className="space-y-5">
 					<div>
 						<label
-							htmlFor="email"
+							htmlFor="name"
 							className="block text-sm font-medium text-black dark:text-white mb-1"
 						>
-							Email
+							Name
 						</label>
 						<input
-							id="email"
-							name="email"
-							type="email"
-							autoComplete="email"
+							id="name"
+							name="name"
+							type="text"
+							autoComplete="username"
 							required
 							className="w-full border border-black dark:border-white bg-white dark:bg-black text-black dark:text-white px-3 py-2 text-base focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white"
 						/>

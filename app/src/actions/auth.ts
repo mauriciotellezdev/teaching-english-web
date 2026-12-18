@@ -8,14 +8,14 @@ export async function instructorLogin(
 	_prev: { error?: string } | null,
 	formData: FormData
 ): Promise<{ error?: string }> {
-	const email = formData.get('email')?.toString().trim() ?? '';
+	const name = formData.get('name')?.toString().trim() ?? '';
 	const password = formData.get('password')?.toString() ?? '';
 
-	if (!email || !password) return { error: 'Email and password are required.' };
+	if (!name || !password) return { error: 'Name and password are required.' };
 
 	const res = await publicApiFetch('/auth/instructor/login', {
 		method: 'POST',
-		body: JSON.stringify({ email, password }),
+		body: JSON.stringify({ name, password }),
 	});
 
 	if (!res.ok) {
