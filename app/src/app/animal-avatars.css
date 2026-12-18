@@ -1,0 +1,27 @@
+/* Animal avatar sprite — 4x4 grid, 512px cells.
+   Usage: <span class="av av-01"></span>  (set width/height on .av) */
+.av {
+  display: inline-block;
+  background-image: url(/avatars/animal-sprite.jpg);
+  background-repeat: no-repeat;
+  background-size: 400% 400%;
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background-color: #fff;
+}
+.av-01 { background-position: 0.00% 0.00%; }
+.av-02 { background-position: 33.33% 0.00%; }
+.av-03 { background-position: 66.67% 0.00%; }
+.av-04 { background-position: 100.00% 0.00%; }
+.av-05 { background-position: 0.00% 33.33%; }
+.av-06 { background-position: 33.33% 33.33%; }
+.av-07 { background-position: 66.67% 33.33%; }
+.av-08 { background-position: 100.00% 33.33%; }
+.av-09 { background-position: 0.00% 66.67%; }
+.av-10 { background-position: 33.33% 66.67%; }
+.av-11 { background-position: 66.67% 66.67%; }
+.av-12 { background-position: 100.00% 66.67%; }
+.av-13 { background-position: 0.00% 100.00%; }
+.av-14 { background-position: 33.33% 100.00%; }
+.av-15 { background-position: 66.67% 100.00%; }
+.av-16 { background-position: 100.00% 100.00%; }
