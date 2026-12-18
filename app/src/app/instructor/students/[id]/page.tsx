@@ -1,23 +1,26 @@
 import { getCurrentUser } from '@/lib/user';
-import { getStudent } from '@/lib/instructor-api';
+import { getLevels, getStudent } from '@/lib/instructor-api';
 import { redirect, notFound } from 'next/navigation';
 import Link from 'next/link';
 import { RenameForm } from './rename-form';
 import { ArchiveForm } from './archive-form';
 import { ResetCodeForm } from './reset-code-form';
+import { updateStudentLevel } from '@/actions/students';
 
 export const instant = false;
 
 export default async function StudentDetailPage({
 	params,
+	searchParams,
 }: {
 	params: Promise<{ id: string }>;
+	searchParams: Promise<{ error?: string }>;
 }) {
-	const { id } = await params;
+	const [{ id }, { error }] = await Promise.all([params, searchParams]);
 	const user = await getCurrentUser();
 	if (!user || user.type !== 'instructor') redirect('/login/instructor');
 
-	const student = await getStudent(Number(id));
+	const [student, levels] = await Promise.all([getStudent(Number(id)), getLevels()]);
 	if (!student) notFound();
 
 	return (
@@ -46,6 +49,27 @@ export default async function StudentDetailPage({
 						</span>
 					)}
 				</div>
+				{error && <p role="alert" className="mb-5 border border-black dark:border-white px-3 py-2 text-sm text-black dark:text-white">{error}</p>}
+
+				<section className="mb-8">
+					<h2 className="text-xs font-medium text-black dark:text-white opacity-40 uppercase tracking-widest mb-3">
+						Instructional level
+					</h2>
+					<form action={updateStudentLevel} className="flex gap-2">
+						<input type="hidden" name="id" value={student.id} />
+						<label htmlFor="levelId" className="sr-only">Student level</label>
+						<select
+							id="levelId"
+							name="levelId"
+							defaultValue={student.level.id}
+							required
+							className="min-w-0 flex-1 border border-black dark:border-white bg-white dark:bg-black text-black dark:text-white px-3 py-2 text-base"
+						>
+							{levels.map((level) => <option key={level.id} value={level.id}>{level.label}</option>)}
+						</select>
+						<button className="border border-black dark:border-white text-black dark:text-white px-4 py-2 text-sm font-medium">Save</button>
+					</form>
+				</section>
 
 				{/* Access code */}
 				<section className="mb-8">

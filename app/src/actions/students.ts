@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
 import { getAuthToken } from '@/lib/session';
 
 const API_BASE = process.env.API_BASE_URL!;
@@ -63,6 +64,26 @@ export async function updateStudentName(
 	revalidatePath('/instructor/students');
 	revalidatePath(`/instructor/students/${id}`);
 	return {};
+}
+
+export async function updateStudentLevel(formData: FormData): Promise<void> {
+	const id = formData.get('id')?.toString() ?? '';
+	const levelId = Number(formData.get('levelId'));
+	if (!id || !levelId) redirect(`/instructor/students/${id}?error=Choose%20a%20level`);
+
+	const res = await authedFetch(`/students/${id}/level`, {
+		method: 'PATCH',
+		body: JSON.stringify({ levelId }),
+	});
+
+	if (!res.ok) {
+		const body = await res.json().catch(() => ({})) as { error?: string };
+		redirect(`/instructor/students/${id}?error=${encodeURIComponent(body.error ?? 'Could not update level')}`);
+	}
+
+	revalidatePath('/instructor/students');
+	revalidatePath(`/instructor/students/${id}`);
+	redirect(`/instructor/students/${id}`);
 }
 
 export async function archiveStudent(
