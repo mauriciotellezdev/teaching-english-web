@@ -8,6 +8,7 @@ node_modules/
 app/.next/
 app/out/
 app/.turbo/
+app/.vercel/
 
 # Cloudflare Workers
 api/dist/
